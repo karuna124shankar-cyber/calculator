@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Calculator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+.calculator {
+    width: 320px;
+    padding: 22px;
+    border-radius: 22px;
+    background: #182433;
+    box-shadow: 0 15px 40px #0008;
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#display {
+    width: 100%;
+    height: 65px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    padding: 12px;
+    text-align: right;
+    font-size: 28px;
+    background: #eaf0f6;
+    color: #182433;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 58px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+    background: #29394d;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #405570;
+}
+
+.operator {
+    background: #f39c12;
+}
+
+.equal {
+    background: #16a085;
+}
+
+.clear {
+    background: #e74c3c;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h2>My Calculator</h2>
+
+    <input type="text" id="display" value="0" readonly>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="append('%')">%</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" style="grid-column: span 2"
+        onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value) {
+    if (display.value === "0" || display.value === "Error") {
+        display.value = value;
+    } else {
+        display.value += value;
+    }
+}
+
+function clearDisplay() {
+    display.value = "0";
+}
+
+function deleteLast() {
+    display.value = display.value.slice(0, -1) || "0";
+}
+
+function calculate() {
+    try {
+        const expression = display.value;
+
+        if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+            throw new Error("Invalid");
+        }
+
+        const result = Function('"use strict"; return (' + expression + ')')();
+
+        display.value = Number.isFinite(result)
+            ? String(Number(result.toFixed(10)))
+            : "Error";
+    } catch {
+        display.value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
